@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Investor Access · NapellOS</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/css/style.css"><script defer src="assets/js/i18n-data.js"></script><script defer src="assets/js/i18n.js?v=20261225-2"></script><script defer src="assets/js/app-config.js"></script><script defer src="assets/js/admin.js"></script></head>
+<body data-page="admin">
+<div class="topbar"><nav class="nav" aria-label="Admin navigation"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>NapellOS<small>INVESTOR ACCESS ADMIN</small></span></a><div class="lang-switch" role="group" aria-label="Language" style="margin-left:auto"><button type="button" class="lang-btn" data-lang="en">EN</button><button type="button" class="lang-btn" data-lang="zh">中文</button><button type="button" class="lang-btn" data-lang="ar" lang="ar">العربية</button></div><a class="btn secondary" href="/" style="margin-left:12px">Public site ↗</a></nav></div>
+<main><div class="shell" style="padding:36px 0 80px">
+  <section id="unlock-card" class="card" style="max-width:520px;margin:40px auto"><span class="eyebrow">Restricted administration</span><h2>Investor access console</h2><p class="muted small">Enter the server admin key from environment variable NAPELL_ADMIN_KEY or file data/admin.key on the server. The key is kept only in this tab session storage.</p><form id="unlock-form"><div class="field"><label for="admin-key">Admin key</label><input id="admin-key" type="password" dir="ltr" autocomplete="current-password" required></div><div style="margin-top:16px"><button class="btn" type="submit">Unlock console</button></div><div id="unlock-status" class="form-status" role="alert"></div></form></section>
+
+  <div id="console" hidden="hidden">
+    <div class="section-head" style="margin-bottom:20px"><div><span class="eyebrow">Access control</span><h2 style="font-size:34px">Investor approvals & audit</h2></div><div class="hero-actions" style="flex-wrap:wrap"><button class="btn secondary" id="refresh-btn" type="button">Refresh</button><a class="btn secondary" id="export-btn" href="/api/admin/export" download>Download backup</a><label class="btn secondary" style="cursor:pointer">Restore backup<input type="file" id="import-file" accept="application/json" hidden></label><button class="btn secondary" id="lock-btn" type="button">Lock</button></div></div>
+    <div class="notice small" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><strong>Invite link base URL:</strong><input id="public-base" dir="ltr" value="" style="flex:1;min-width:240px;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:9px"><span id="mail-status" class="tag">Email auto-send status</span></div>
+    <div class="grid-4" style="margin:24px 0" id="admin-stats"></div>
+
+    <div id="credential-box" class="card" hidden="hidden" style="border-color:var(--teal);margin-bottom:30px">
+      <span class="eyebrow">New credentials issued — copy now, code is not shown again</span>
+      <h3 id="cred-email" dir="ltr"></h3>
+      <div class="field"><label>Access code</label><div class="code-box mono" id="cred-code" dir="ltr"></div></div>
+      <div class="field"><label>Magic sign-in link (single use, 72h)</label><input id="cred-link" dir="ltr" readonly></div>
+      <div class="hero-actions"><button class="btn" id="copy-invite" type="button">Copy full invite message</button><button class="btn secondary" id="copy-link" type="button">Copy link only</button><button class="btn secondary" id="dismiss-cred" type="button">Dismiss</button></div>
+      <div class="form-status" id="cred-status"></div>
+    </div>
+
+    <h3>Pending requests</h3>
+    <div id="pending-list" class="stack" style="margin-bottom:36px"></div>
+
+    <h3>All members</h3>
+    <div class="table-wrap" style="margin-bottom:36px"><table><thead><tr><th>Investor</th><th>Status</th><th>Tier</th><th>NDA</th><th>Last login</th><th>Actions</th></tr></thead><tbody id="members-body"></tbody></table></div>
+
+    <h3>Recent access audit log</h3>
+    <div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th>Event</th><th>Email</th><th>Detail / Path</th></tr></thead><tbody id="audit-body"></tbody></table></div>
+    <div class="form-status" id="console-status"></div>
+  </div>
+</div></main>
+</body></html>
